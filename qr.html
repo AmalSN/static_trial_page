@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>QR for the letter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .card canvas { width: 260px; height: 260px; image-rendering: pixelated; display: block; margin: 0 auto 16px; }
+    .url { font-size: 13px; color: var(--muted); word-break: break-all; margin: 0 0 18px; }
+    .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    input[type="text"] { font-size: 14px; margin-bottom: 12px; }
+    @media print { .no-print { display: none !important; } body { background: #fff; } .card { border: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <p class="kicker no-print">For you, not for him</p>
+      <h1 class="no-print">QR code for the letter</h1>
+      <p class="prompt no-print">This page makes a QR code that opens the puzzle site. Print it, or download the PNG and stick it on the letter.</p>
+      <input type="text" id="url" class="no-print" aria-label="Link to encode">
+      <canvas id="qr" aria-label="QR code"></canvas>
+      <p class="url" id="label"></p>
+      <div class="row no-print">
+        <a class="btn" id="dl" download="wedding-puzzle-qr.png">Download PNG</a>
+        <button class="btn gold" type="button" onclick="print()">Print</button>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var here = location.href.split(/[?#]/)[0].replace(/qr\.html$/, "");
+      var input = document.getElementById("url");
+      input.value = params.get("url") || here;
+
+      function draw() {
+        var text = input.value.trim();
+        var c = document.getElementById("qr");
+        document.getElementById("label").textContent = text;
+        if (!text || typeof qrcode !== "function") return;
+        var qr = qrcode(0, "M");
+        qr.addData(text);
+        qr.make();
+        var n = qr.getModuleCount(), m = 4, total = n + m * 2, s = Math.floor(1200 / total);
+        c.width = c.height = total * s;
+        var g = c.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+        g.fillStyle = "#000";
+        for (var r = 0; r < n; r++) for (var k = 0; k < n; k++)
+          if (qr.isDark(r, k)) g.fillRect((k + m) * s, (r + m) * s, s, s);
+        document.getElementById("dl").href = c.toDataURL("image/png");
+      }
+      input.addEventListener("input", draw);
+      draw();
+    })();
+  </script>
+</body>
+</html>
