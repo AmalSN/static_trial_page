@@ -21,7 +21,7 @@ window.PUZZLE = {
              + "<span class='emoji'>7\uFE0F\u20E3 🌍 🪖</span><br><br>"
              + "You played it for me once, and now I can't get it out of my head.<br><br>"
              + "<b>Name the song.</b>",
-      hint:    "Two people, one guitar riff, and every football stadium on earth chanting it.",
+      hint:    "Triangles and guitars",
       success: "Correct. Thanks for ruining my brain with that riff, forever."
     },
     {
@@ -29,12 +29,12 @@ window.PUZZLE = {
       prompt:  "Let's settle this once and for all.<br><br>"
              + "<span class='letters'>L S D</span><br><br>"
              + "<b>What does it actually stand for?</b> (No, not that.)",
-      hint:    "It's about sound. And it's fast. And it disambiguates.",
+      hint:    "Davis hall",
       success: "Exactly what I'd tell the police too."
     },
     {
-      title:   "Over the board",
-      prompt:  "29th March. Game 2. You had the white pieces.<br><br>"
+      title:   "Strategy game",
+      prompt:  "29th March. Game 2. I was probably ahead until I blundered and then you made this move.<br><br>"
              + "<b>What was your 22nd move?</b><br>"
              + "<span style='font-size:14px;color:var(--muted)'>(Algebraic notation, like Nf3)</span>",
       hint:    "A knight went somewhere it absolutely wasn't welcome.",
