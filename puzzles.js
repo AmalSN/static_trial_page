@@ -35,9 +35,8 @@ window.PUZZLE = {
     {
       title:   "Strategy game",
       prompt:  "29th March. Game 2. I was probably ahead until I blundered and then you made this move.<br><br>"
-             + "<b>What was your 22nd move?</b><br>"
              + "<span style='font-size:14px;color:var(--muted)'>(Algebraic notation, like Nf3)</span>",
-      hint:    "A knight went somewhere it absolutely wasn't welcome.",
+      hint:    "chess.com",
       success: "Still the move I think about when I play."
     }
   ],
